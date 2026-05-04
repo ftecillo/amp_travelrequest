@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://s4h71:9000/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZZ1_TRAVELREQUEST_FTG_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <EntityType Name="I_CurrencyType" sap:label="Currency" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Currency"/>
+                </Key>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:text="Currency_Text" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+                <Property Name="Currency_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Decimals" Type="Edm.Byte" sap:label="Decimal Places" sap:quickinfo="Number of decimal places"/>
+                <Property Name="CurrencyISOCode" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="ISO Code" sap:quickinfo="ISO Currency Code"/>
+                <Property Name="AlternativeCurrencyKey" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Alternative Key"/>
+                <Property Name="IsPrimaryCurrencyForISOCrcy" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Primary" sap:quickinfo="Primary SAP Currency Code for ISO Code"/>
+            </EntityType>
+            <EntityType Name="I_CurrencyTextType" sap:label="Currency Text" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Language"/>
+                    <PropertyRef Name="Currency"/>
+                </Key>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="to_Language/Language_Text" sap:label="Language Key" sap:value-list="standard"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:text="to_Currency/Currency_Text" sap:label="Currency" sap:quickinfo="Currency Key" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="CurrencyName" Type="Edm.String" MaxLength="40" sap:label="Description"/>
+                <Property Name="CurrencyShortName" Type="Edm.String" MaxLength="15" sap:label="Short text"/>
+                <NavigationProperty Name="to_Currency" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_953AD32A42F8CC110D2FDAB7C5274BF1" FromRole="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1" ToRole="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                <NavigationProperty Name="to_Language" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_2FB7ED57453D0981D884820F302AC05F" FromRole="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F" ToRole="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+            </EntityType>
+            <EntityType Name="I_LanguageType" sap:label="Language" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Language"/>
+                </Key>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="Language_Text" sap:label="Language Key"/>
+                <Property Name="Language_Text" Type="Edm.String" MaxLength="16" sap:label="Name" sap:quickinfo="Name of Language" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="LanguageISOCode" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Language Code" sap:quickinfo="2-Character SAP Language Code"/>
+            </EntityType>
+            <EntityType Name="ZZ1_COUNTRYZONE_FTGType" sap:label="Country Zone" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Code"/>
+                </Key>
+                <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="Description" sap:label="Code"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="ZZ1_EMPLOYEELEVEL_FTGType" sap:label="Employee Level" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Code"/>
+                </Key>
+                <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="Description" sap:label="Code"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="ZZ1_EXPENSETYPE_FTGType" sap:label="Expense Type" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Code"/>
+                </Key>
+                <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="Description" sap:label="Code"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="ZZ1_REQUESTSTATUS_FTGType" sap:label="Request Status" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Code"/>
+                </Key>
+                <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="Description" sap:label="Code"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="ZZ1_TRAVELEXPENSE_FTG_TRAVELREType" sap:label="Travel Expense" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SAP_UUID"/>
+                </Key>
+                <Property Name="SAP_UUID" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="SAP_PARENT_UUID" Type="Edm.Guid" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="id" Type="Edm.String" MaxLength="32" sap:label="id"/>
+                <Property Name="Fecha" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha"/>
+                <Property Name="Tipo" Type="Edm.String" MaxLength="2" sap:text="Tipo_Text" sap:label="Tipo" sap:value-list="standard"/>
+                <Property Name="Tipo_Text" Type="Edm.String" MaxLength="60" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Descripcion" Type="Edm.String" MaxLength="60" sap:label="Descripción"/>
+                <Property Name="Importe_V" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Importe_C" sap:label="Importe"/>
+                <Property Name="Importe_C" Type="Edm.String" MaxLength="5" sap:text="Importe_C_Text" sap:label="Importe" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="Importe_C_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <NavigationProperty Name="to_Importe" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_166AE54EB81ECD2CE3271034FF35CDFB" FromRole="FromRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB" ToRole="ToRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB"/>
+                <NavigationProperty Name="to_Tipo" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_EDF15C4600D134BF5FF39DE61D1485EC" FromRole="FromRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC" ToRole="ToRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC"/>
+                <NavigationProperty Name="to__Importe" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_8325B1711DC7DD3BAC74CCC18B7EFB09" FromRole="FromRole_assoc_8325B1711DC7DD3BAC74CCC18B7EFB09" ToRole="ToRole_assoc_8325B1711DC7DD3BAC74CCC18B7EFB09"/>
+                <NavigationProperty Name="to_TRAVELREQUEST_FTG" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_B9D371FC3A1B6E16665016F7E01F1BC6" FromRole="ToRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6" ToRole="FromRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6"/>
+            </EntityType>
+            <EntityType Name="ZZ1_TRAVELREQUEST_FTGType" sap:label="Travel Request" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SAP_UUID"/>
+                </Key>
+                <Property Name="SAP_UUID" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="Identificador" Type="Edm.String" MaxLength="10" sap:display-format="NonNegative" sap:label="Id"/>
+                <Property Name="Empleado" Type="Edm.String" MaxLength="20" sap:label="Empleado" sap:quickinfo="Número de Empleado"/>
+                <Property Name="Nivel" Type="Edm.String" MaxLength="2" sap:text="Nivel_Text" sap:label="Nivel" sap:quickinfo="Nivel de empleado" sap:value-list="standard"/>
+                <Property Name="Nivel_Text" Type="Edm.String" MaxLength="60" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Zona" Type="Edm.String" MaxLength="2" sap:text="Zona_Text" sap:label="Zona" sap:quickinfo="Zona geográfica" sap:value-list="standard"/>
+                <Property Name="Zona_Text" Type="Edm.String" MaxLength="60" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Destino" Type="Edm.String" MaxLength="20" sap:label="Destino"/>
+                <Property Name="FechaInicio" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha Inicio"/>
+                <Property Name="FechaFin" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha Fin"/>
+                <Property Name="Justificacion" Type="Edm.String" MaxLength="80" sap:label="Justificación"/>
+                <Property Name="EstadoSolicitud" Type="Edm.String" MaxLength="2" sap:text="EstadoSolicitud_Text" sap:label="EstadoSolicitud" sap:value-list="standard"/>
+                <Property Name="EstadoSolicitud_Text" Type="Edm.String" MaxLength="60" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Total_V" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Total_C" sap:label="Total"/>
+                <Property Name="Total_C" Type="Edm.String" MaxLength="5" sap:text="Total_C_Text" sap:label="Total" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="Total_C_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Dias" Type="Edm.Decimal" Precision="10" Scale="2" sap:label="Dias"/>
+                <Property Name="TotalGastosConsolidado_V" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="TotalGastosConsolidado_C" sap:label="TotalGastosConsolidado"/>
+                <Property Name="TotalGastosConsolidado_C" Type="Edm.String" MaxLength="5" sap:text="TotalGastosConsolidado_C_Text" sap:label="TotalGastosConsolidado" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="TotalGastosConsolidado_C_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <NavigationProperty Name="to_EstadoSolicitud" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_0B3932C5757159AF6F782FF25F0D9730" FromRole="FromRole_assoc_0B3932C5757159AF6F782FF25F0D9730" ToRole="ToRole_assoc_0B3932C5757159AF6F782FF25F0D9730"/>
+                <NavigationProperty Name="to_Nivel" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_3A2DDB235DF7FD969BF6B402BED8D57F" FromRole="FromRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F" ToRole="ToRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F"/>
+                <NavigationProperty Name="to_Total" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_ACEB2BFE341E2F47045C2A76B870912C" FromRole="FromRole_assoc_ACEB2BFE341E2F47045C2A76B870912C" ToRole="ToRole_assoc_ACEB2BFE341E2F47045C2A76B870912C"/>
+                <NavigationProperty Name="to_TotalGastosConsolidado" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_841725163713F8D96189DC89D2FCF44B" FromRole="FromRole_assoc_841725163713F8D96189DC89D2FCF44B" ToRole="ToRole_assoc_841725163713F8D96189DC89D2FCF44B"/>
+                <NavigationProperty Name="to_TravelExpense_FTG" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_B9D371FC3A1B6E16665016F7E01F1BC6" FromRole="FromRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6" ToRole="ToRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6"/>
+                <NavigationProperty Name="to_Zona" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_D8A112164AEB6CE887C1CAB537EE46F5" FromRole="FromRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5" ToRole="ToRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5"/>
+                <NavigationProperty Name="to__Total" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_9D039F08378D162E43E94514570D5456" FromRole="FromRole_assoc_9D039F08378D162E43E94514570D5456" ToRole="ToRole_assoc_9D039F08378D162E43E94514570D5456"/>
+                <NavigationProperty Name="to__TotalGastosConsolidado" Relationship="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_0571DE873D366D932272064D4F9908F7" FromRole="FromRole_assoc_0571DE873D366D932272064D4F9908F7" ToRole="ToRole_assoc_0571DE873D366D932272064D4F9908F7"/>
+            </EntityType>
+            <Association Name="assoc_2FB7ED57453D0981D884820F302AC05F" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType" Multiplicity="1" Role="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_LanguageType" Multiplicity="0..1" Role="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F">
+                        <PropertyRef Name="Language"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F">
+                        <PropertyRef Name="Language"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_953AD32A42F8CC110D2FDAB7C5274BF1" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType" Multiplicity="1" Role="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType" Multiplicity="1" Role="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1">
+                        <PropertyRef Name="Currency"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_0B3932C5757159AF6F782FF25F0D9730" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_0B3932C5757159AF6F782FF25F0D9730"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_REQUESTSTATUS_FTGType" Multiplicity="0..1" Role="ToRole_assoc_0B3932C5757159AF6F782FF25F0D9730"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_0B3932C5757159AF6F782FF25F0D9730">
+                        <PropertyRef Name="Code"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_0B3932C5757159AF6F782FF25F0D9730">
+                        <PropertyRef Name="EstadoSolicitud"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_3A2DDB235DF7FD969BF6B402BED8D57F" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_EMPLOYEELEVEL_FTGType" Multiplicity="0..1" Role="ToRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F">
+                        <PropertyRef Name="Code"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F">
+                        <PropertyRef Name="Nivel"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_ACEB2BFE341E2F47045C2A76B870912C" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_ACEB2BFE341E2F47045C2A76B870912C"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType" Multiplicity="0..1" Role="ToRole_assoc_ACEB2BFE341E2F47045C2A76B870912C"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_ACEB2BFE341E2F47045C2A76B870912C">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_ACEB2BFE341E2F47045C2A76B870912C">
+                        <PropertyRef Name="Total_C"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_841725163713F8D96189DC89D2FCF44B" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_841725163713F8D96189DC89D2FCF44B"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType" Multiplicity="0..1" Role="ToRole_assoc_841725163713F8D96189DC89D2FCF44B"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_841725163713F8D96189DC89D2FCF44B">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_841725163713F8D96189DC89D2FCF44B">
+                        <PropertyRef Name="TotalGastosConsolidado_C"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_B9D371FC3A1B6E16665016F7E01F1BC6" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType" Multiplicity="*" Role="ToRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6">
+                        <PropertyRef Name="SAP_UUID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6">
+                        <PropertyRef Name="SAP_PARENT_UUID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_D8A112164AEB6CE887C1CAB537EE46F5" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_COUNTRYZONE_FTGType" Multiplicity="0..1" Role="ToRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5">
+                        <PropertyRef Name="Code"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5">
+                        <PropertyRef Name="Zona"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_9D039F08378D162E43E94514570D5456" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_9D039F08378D162E43E94514570D5456"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType" Multiplicity="*" Role="ToRole_assoc_9D039F08378D162E43E94514570D5456"/>
+            </Association>
+            <Association Name="assoc_0571DE873D366D932272064D4F9908F7" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" Multiplicity="1" Role="FromRole_assoc_0571DE873D366D932272064D4F9908F7"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType" Multiplicity="*" Role="ToRole_assoc_0571DE873D366D932272064D4F9908F7"/>
+            </Association>
+            <Association Name="assoc_166AE54EB81ECD2CE3271034FF35CDFB" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType" Multiplicity="1" Role="FromRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType" Multiplicity="0..1" Role="ToRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB">
+                        <PropertyRef Name="Importe_C"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_EDF15C4600D134BF5FF39DE61D1485EC" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType" Multiplicity="1" Role="FromRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_EXPENSETYPE_FTGType" Multiplicity="0..1" Role="ToRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC">
+                        <PropertyRef Name="Code"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC">
+                        <PropertyRef Name="Tipo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_8325B1711DC7DD3BAC74CCC18B7EFB09" sap:content-version="1">
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType" Multiplicity="1" Role="FromRole_assoc_8325B1711DC7DD3BAC74CCC18B7EFB09"/>
+                <End Type="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType" Multiplicity="*" Role="ToRole_assoc_8325B1711DC7DD3BAC74CCC18B7EFB09"/>
+            </Association>
+            <EntityContainer Name="ZZ1_TRAVELREQUEST_FTG_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="I_Currency" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="I_CurrencyText" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="I_Language" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.I_LanguageType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZZ1_COUNTRYZONE_FTG" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_COUNTRYZONE_FTGType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZZ1_EMPLOYEELEVEL_FTG" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_EMPLOYEELEVEL_FTGType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZZ1_EXPENSETYPE_FTG" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_EXPENSETYPE_FTGType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZZ1_REQUESTSTATUS_FTG" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_REQUESTSTATUS_FTGType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZZ1_TRAVELEXPENSE_FTG_TRAVELRE" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ZZ1_TRAVELREQUEST_FTG" EntityType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" sap:searchable="true" sap:content-version="1"/>
+                <AssociationSet Name="assoc_9D039F08378D162E43E94514570D5456" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_9D039F08378D162E43E94514570D5456" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_9D039F08378D162E43E94514570D5456"/>
+                    <End EntitySet="I_CurrencyText" Role="ToRole_assoc_9D039F08378D162E43E94514570D5456"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_2FB7ED57453D0981D884820F302AC05F" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_2FB7ED57453D0981D884820F302AC05F" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="I_CurrencyText" Role="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                    <End EntitySet="I_Language" Role="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_EDF15C4600D134BF5FF39DE61D1485EC" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_EDF15C4600D134BF5FF39DE61D1485EC" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELEXPENSE_FTG_TRAVELRE" Role="FromRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC"/>
+                    <End EntitySet="ZZ1_EXPENSETYPE_FTG" Role="ToRole_assoc_EDF15C4600D134BF5FF39DE61D1485EC"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_8325B1711DC7DD3BAC74CCC18B7EFB09" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_8325B1711DC7DD3BAC74CCC18B7EFB09" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELEXPENSE_FTG_TRAVELRE" Role="FromRole_assoc_8325B1711DC7DD3BAC74CCC18B7EFB09"/>
+                    <End EntitySet="I_CurrencyText" Role="ToRole_assoc_8325B1711DC7DD3BAC74CCC18B7EFB09"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_D8A112164AEB6CE887C1CAB537EE46F5" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_D8A112164AEB6CE887C1CAB537EE46F5" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5"/>
+                    <End EntitySet="ZZ1_COUNTRYZONE_FTG" Role="ToRole_assoc_D8A112164AEB6CE887C1CAB537EE46F5"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_953AD32A42F8CC110D2FDAB7C5274BF1" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_953AD32A42F8CC110D2FDAB7C5274BF1" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="I_CurrencyText" Role="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_ACEB2BFE341E2F47045C2A76B870912C" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_ACEB2BFE341E2F47045C2A76B870912C" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_ACEB2BFE341E2F47045C2A76B870912C"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_ACEB2BFE341E2F47045C2A76B870912C"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_166AE54EB81ECD2CE3271034FF35CDFB" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_166AE54EB81ECD2CE3271034FF35CDFB" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELEXPENSE_FTG_TRAVELRE" Role="FromRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_166AE54EB81ECD2CE3271034FF35CDFB"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_3A2DDB235DF7FD969BF6B402BED8D57F" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_3A2DDB235DF7FD969BF6B402BED8D57F" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F"/>
+                    <End EntitySet="ZZ1_EMPLOYEELEVEL_FTG" Role="ToRole_assoc_3A2DDB235DF7FD969BF6B402BED8D57F"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_0B3932C5757159AF6F782FF25F0D9730" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_0B3932C5757159AF6F782FF25F0D9730" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_0B3932C5757159AF6F782FF25F0D9730"/>
+                    <End EntitySet="ZZ1_REQUESTSTATUS_FTG" Role="ToRole_assoc_0B3932C5757159AF6F782FF25F0D9730"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_B9D371FC3A1B6E16665016F7E01F1BC6" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_B9D371FC3A1B6E16665016F7E01F1BC6" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6"/>
+                    <End EntitySet="ZZ1_TRAVELEXPENSE_FTG_TRAVELRE" Role="ToRole_assoc_B9D371FC3A1B6E16665016F7E01F1BC6"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_0571DE873D366D932272064D4F9908F7" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_0571DE873D366D932272064D4F9908F7" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_0571DE873D366D932272064D4F9908F7"/>
+                    <End EntitySet="I_CurrencyText" Role="ToRole_assoc_0571DE873D366D932272064D4F9908F7"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_841725163713F8D96189DC89D2FCF44B" Association="ZZ1_TRAVELREQUEST_FTG_CDS.assoc_841725163713F8D96189DC89D2FCF44B" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZZ1_TRAVELREQUEST_FTG" Role="FromRole_assoc_841725163713F8D96189DC89D2FCF44B"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_841725163713F8D96189DC89D2FCF44B"/>
+                </AssociationSet>
+                <FunctionImport Name="ZZ1_TRAVELREQUEST_FTGSap_upsert" ReturnType="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" EntitySet="ZZ1_TRAVELREQUEST_FTG" m:HttpMethod="POST">
+                    <Parameter Name="Identificador" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Numeric length 10"/>
+                    <Parameter Name="Empleado" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="Nivel" Type="Edm.String" Mode="In" MaxLength="2" sap:label="GENERATED: Value of code list ZZ1_EMPLOYEELEVEL_FTG"/>
+                    <Parameter Name="Zona" Type="Edm.String" Mode="In" MaxLength="2" sap:label="GENERATED: Value of code list ZZ1_COUNTRYZONE_FTG"/>
+                    <Parameter Name="Destino" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="FechaInicio" Type="Edm.DateTime" Mode="In" Precision="0" sap:label="Fecha Inicio" sap:display-format="Date"/>
+                    <Parameter Name="FechaFin" Type="Edm.DateTime" Mode="In" Precision="0" sap:label="Fecha Fin" sap:display-format="Date"/>
+                    <Parameter Name="Justificacion" Type="Edm.String" Mode="In" MaxLength="80" sap:label="Text of length 80"/>
+                    <Parameter Name="EstadoSolicitud" Type="Edm.String" Mode="In" MaxLength="2" sap:label="GENERATED: Value of code list ZZ1_REQUESTSTATUS_FTG"/>
+                    <Parameter Name="Total_V" Type="Edm.Decimal" Mode="In" Precision="16" Scale="3" sap:label="Total"/>
+                    <Parameter Name="Total_C" Type="Edm.String" Mode="In" MaxLength="5" sap:label="Total"/>
+                    <Parameter Name="Dias" Type="Edm.Decimal" Mode="In" Precision="10" Scale="2" sap:label="Dias"/>
+                    <Parameter Name="TotalGastosConsolidado_V" Type="Edm.Decimal" Mode="In" Precision="16" Scale="3" sap:label="TotalGastosConsolidado"/>
+                    <Parameter Name="TotalGastosConsolidado_C" Type="Edm.String" Mode="In" MaxLength="5" sap:label="TotalGastosConsolidado"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType/Language" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Language"/>
+                        <PropertyValue Property="CollectionPath" String="I_Language"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Language"/>
+                                    <PropertyValue Property="ValueListProperty" String="Language"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Language_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyTextType/Currency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Currency"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType/Tipo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Expense Type"/>
+                        <PropertyValue Property="CollectionPath" String="ZZ1_EXPENSETYPE_FTG"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Tipo"/>
+                                    <PropertyValue Property="ValueListProperty" String="Code"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELEXPENSE_FTG_TRAVELREType/Importe_C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Importe_C"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/Nivel" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Employee Level"/>
+                        <PropertyValue Property="CollectionPath" String="ZZ1_EMPLOYEELEVEL_FTG"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Nivel"/>
+                                    <PropertyValue Property="ValueListProperty" String="Code"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/Zona" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Country Zone"/>
+                        <PropertyValue Property="CollectionPath" String="ZZ1_COUNTRYZONE_FTG"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Zona"/>
+                                    <PropertyValue Property="ValueListProperty" String="Code"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/EstadoSolicitud" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Request Status"/>
+                        <PropertyValue Property="CollectionPath" String="ZZ1_REQUESTSTATUS_FTG"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="EstadoSolicitud"/>
+                                    <PropertyValue Property="ValueListProperty" String="Code"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/Total_C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Total_C"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/TotalGastosConsolidado_C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="TotalGastosConsolidado_C"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTG_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/to_TravelExpense_FTG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Composition"/>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType/Identificador" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTG_CDS_Entities/I_CurrencyText" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Currency"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Language"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTG_CDS_Entities/ZZ1_TRAVELEXPENSE_FTG_TRAVELRE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Importe"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_TRAVELREQUEST_FTG"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Tipo"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to__Importe"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTG_CDS_Entities/ZZ1_TRAVELREQUEST_FTG" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_EstadoSolicitud"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Nivel"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Total"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_TotalGastosConsolidado"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_TravelExpense_FTG"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="true"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Zona"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to__Total"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to__TotalGastosConsolidado"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SAPObjectNodeType">
+                    <Record>
+                        <PropertyValue Property="Name" String="Currency"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.ZZ1_TRAVELREQUEST_FTGType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>Identificador</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZZ1_TRAVELREQUEST_FTG_CDS.I_CurrencyType/Currency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.UnitSpecificScale" Path="Decimals"/>
+            </Annotations>
+            <atom:link rel="self" href="http://s4h71:9000/sap/opu/odata/sap/ZZ1_TRAVELREQUEST_FTG_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://s4h71:9000/sap/opu/odata/sap/ZZ1_TRAVELREQUEST_FTG_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
